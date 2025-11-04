@@ -127,7 +127,6 @@ def ex08():
             print(f"The square of {i} is {i**2}")
     else:
         print("Invalid, number out of bounds")
-#I can not remember how to do the try except thing
 
 if __name__ == "__main__":
     ex08()
