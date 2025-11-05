@@ -17,8 +17,8 @@ def ex02():
     """Asks user for price and quantity, computes subtotal, 6% tax, and total. Displays each, rounded to two decimals"""
     price = input("Input a price of the item purchased: ")
     quantity = input("Input the quantity of the item purchased: ")
-    subtotal = (f"The subtotal is ${float(price) * int(quantity):.2f}")
-    print(subtotal)
+    subtotal = float(price) * int(quantity)
+    print(f"{subtotal:.2f}")
     tax = (f"The tax is ${(float(price) * int(quantity) * 0.06):.2f}")
     print(tax)
     total = (f"The total after tax is ${(float(price) * int(quantity) * 1.06):.2f}")
@@ -119,14 +119,19 @@ if __name__ == "__main__":
 #---------- Exercise 8 ----------
 
 def ex08():
-    """Asks for a positive integer n (<= 20), prints the squares of 1..n"""
+    """Asks for a positive integer n (<= 20), prints the squares of 1..n, uses try/except for errors or if something other than a number is entered"""
     n = input("Enter a positive integer (<= 20): ")
-    n = int(n)
-    if 0 <= n <= 20:
-        for i in range(1, n + 1):
-            print(f"The square of {i} is {i**2}")
-    else:
-        print("Invalid, number out of bounds")
+    try:
+        n = int(n)
+        if n <= 0 or n > 20:
+            print("Invalid input")
+            return 
+    except ValueError:
+        print("Invalid input, enter an integer <= 20")
+        return
+    print("Number\tSquare")
+    for i in range(1, n + 1):
+        print(f"{i}\t{i**2}")
 
 if __name__ == "__main__":
     ex08()
